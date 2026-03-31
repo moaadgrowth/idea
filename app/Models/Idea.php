@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use App\IdeaStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Collection;
+
 class Idea extends Model
 {
     /** @use HasFactory<\Database\Factories\IdeaFactory> */
@@ -23,6 +27,21 @@ class Idea extends Model
         'status' => IdeaStatus::PENDING->value,
     ];
 
+    public static function statusCounts(User $user): Collection
+    {
+
+        $counts = $user->ideas()
+            ->selectRaw('status, count(*) as count')
+            ->groupBy('status')
+            ->pluck('count', 'status');
+
+        return collect(IdeaStatus::cases())
+            ->mapWithKeys(fn($status) => [
+                $status->value => $counts->get($status->value, 0),
+            ])
+            ->put('all', Auth::user()->ideas()->count());
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -30,6 +49,6 @@ class Idea extends Model
 
     public function steps(): HasMany
     {
-       return $this->hasMany(Step::class);
+        return $this->hasMany(Step::class);
     }
 }
