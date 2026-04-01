@@ -19,6 +19,8 @@
         "alpinejs": "^3.15.9"
     },
     "prettier": {
+        "htmlWhitespaceSensitivity": "ignore",
         "singleAttributePerLine": true
-    }
+      }
+      
 }

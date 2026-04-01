@@ -1,0 +1,6 @@
+{
+    "wrapAttributes": "force-expand-multiline",
+    "wrapAttributesMinAttrs": 2,
+    "wrapLineLength": 120,
+    "indentSize": 4
+  }
