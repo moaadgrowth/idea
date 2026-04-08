@@ -7,6 +7,7 @@
         </div>
         <div class="flex gap-x-5 items-center">
             @auth
+            <a href="/profile" class="btn">Edit Profile</a>
             <form action="/logout" method="POST">
                 @csrf
                 <button>Log Out</button>

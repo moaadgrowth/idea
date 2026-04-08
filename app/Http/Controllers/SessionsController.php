@@ -30,13 +30,13 @@ class SessionsController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'You are now logged in');
+        return redirect()->intended (route('ideas.index'))->with('success', 'You are now logged in');
     }
 
     public function destroy()
     {
         Auth::logout();
 
-        return redirect('/');
+        return to_route('ideas.index')->with('success', 'You are now logged out');
     }
 }
